@@ -1,4 +1,4 @@
-# TaskFlow 2.0 — Personal Productivity Workspace
+# TaskFlow  — Personal Productivity Workspace
 
 A responsive task manager and analytics dashboard by **W.M. Hasarinda Wasalamudali**, built with HTML5, CSS3, JavaScript (ES6+) and Supabase Auth.
 
