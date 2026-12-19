@@ -1,163 +1,99 @@
+# TaskFlow 2.0 — Personal Productivity Workspace
 
-# TaskFlow — Smart Productivity Tracker
+A responsive task manager and analytics dashboard by **W.M. Hasarinda Wasalamudali**, built with HTML5, CSS3, JavaScript (ES6+) and Supabase Auth.
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=github&logoColor=white)
-![Tests](https://img.shields.io/badge/Tests-8%20Passed-success?style=for-the-badge)
+**Live site:** https://hasarinda98.github.io/TaskFlow/
 
-## 🌐 Live Demo
+## Features
+- Real email/password registration and sign-in, email confirmation, password recovery and sign-out (Supabase).
+- Create, read, update, complete, delete and undo deletion of tasks.
+- Work, Personal and Study categories, due dates, overdue indicators, quick search, filtering and sorting.
+- Live task totals, progress indicator, completion donut, category bar chart and deadline breakdown.
+- Responsive dashboard, dark/light theme, keyboard controls and reduced-motion support.
+- Account-specific localStorage and explicit import of tasks saved by TaskFlow 1.x.
 
-**[Launch TaskFlow](https://hasarinda98.github.io/TaskFlow/)**
+## Step 1 — Create a Supabase project
 
-## 📖 Overview
+1. Go to https://supabase.com/dashboard and sign in.
+2. Create a new project; name it **TaskFlow**.
+3. Choose an available organization and suitable region. Create a strong database password and keep it private. Wait for the project to finish provisioning.
+4. In the project, open **Connect** or **Settings → API Keys**. Find the Project URL (for example, `https://your-project-ref.supabase.co`) and the **publishable key** (starts with `sb_publishable_`). A legacy public anon key also works.
+5. In **Authentication → Providers / Sign In / Providers**, enable Email. Keep email confirmation enabled if you want users to verify their address.
 
-TaskFlow is a modern, responsive task management and productivity tracking application developed using HTML5, CSS3 and JavaScript.
+## Step 2 — Configure authentication
 
-The application provides complete CRUD functionality, task categorization, deadline management, dynamic filtering and persistent data storage using the browser's LocalStorage API.
+Open `config.js` and replace the two empty strings with your actual project values:
 
-It helps users organize daily activities, track productivity and manage tasks without requiring a backend server.
-
-## ✨ Key Features
-
-- Create, read, update and delete tasks
-- Work, Personal and Study categories
-- Due dates and overdue indicators
-- Mark tasks as completed or active
-- All, Active and Completed filters
-- Real-time task search
-- Category-based filtering
-- Task sorting by name, deadline and creation date
-- Interactive productivity dashboard
-- Dynamic completion progress indicator
-- Dark and light theme switching
-- Automatic data persistence using LocalStorage
-- Smooth task completion animations
-- Responsive desktop and mobile design
-- Reduced-motion accessibility support
-
-## 🛠️ Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| HTML5 | Semantic application structure |
-| CSS3 | Responsive styling and animations |
-| JavaScript ES6+ | Application logic and state management |
-| DOM Manipulation | Dynamic interface updates |
-| LocalStorage API | Client-side data persistence |
-| Git & GitHub | Version control |
-| GitHub Pages | Static website hosting |
-| Node.js | Automated testing |
-
-## ⚙️ CRUD Operations
-
-| Operation | Functionality |
-|---|---|
-| Create | Add new tasks with categories and due dates |
-| Read | Display and manage existing tasks |
-| Update | Edit task details and completion status |
-| Delete | Remove unwanted tasks |
-
-## 📊 Productivity Dashboard
-
-The dashboard dynamically displays:
-
-- Total Tasks
-- Active Tasks
-- Completed Tasks
-- Completion Percentage
-
-Completion percentage is calculated from the number of completed tasks divided by the total number of tasks.
-
-## 📁 Project Structure
-
-```text
-TaskFlow/
-├── index.html
-├── style.css
-├── model.js
-├── script.js
-├── README.md
-└── tests/
-    ├── model.test.js
-    └── ui.test.js
+```js
+window.TASKFLOW_CONFIG = {
+  supabaseUrl: "https://YOUR-PROJECT-REF.supabase.co",
+  supabasePublishableKey: "YOUR-PUBLISHABLE-KEY"
+};
 ```
 
-## 💻 Installation & Setup
+Never put a database password, user password, secret key or service_role key into the repository. Only the public publishable/anon key belongs in client-side code. The app disables authentication until configuration is present. No SQL or database tables are required for this auth-only version.
 
-Clone the repository:
+In Supabase **Authentication → URL Configuration**:
+- Site URL: `https://hasarinda98.github.io/TaskFlow/`
+- Redirect URLs: `https://hasarinda98.github.io/TaskFlow/` and `http://localhost:8000/`
+- If using VS Code Live Server, also allow its exact URL, e.g. `http://127.0.0.1:5500/`. Use the same URL when opening the app.
 
-```bash
-git clone https://github.com/Hasarinda98/TaskFlow.git
-```
+Save configuration. Email verification and password reset require working email delivery from Supabase; if delivery is restricted, configure a suitable email provider in your project.
 
-Navigate to the project directory:
+## Step 3 — Run locally
 
-```bash
-cd TaskFlow
-```
-
-Open the project in Visual Studio Code and launch `index.html` using the Live Server extension.
-
-Alternatively, start a local HTTP server:
+Extract the ZIP. Open the folder containing `index.html` in VS Code. Run Live Server or:
 
 ```bash
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000/` in your browser.
+Open http://localhost:8000/. Do not open the HTML using file://, since browser storage and auth redirects rely on a web origin. Internet is needed for Supabase and its CDN SDK. No npm build is required.
 
-No external dependencies, backend server or database installation is required.
+Create a test account, confirm the email, sign in, add tasks, complete some tasks, open Analytics, refresh, sign out and verify that a second test account does not see the first account's task list through the app. Test the password-reset link using an account you own.
 
-## 🧪 Testing
+## Step 4 — Update GitHub Pages
 
-The original release passed all eight automated model and simulated UI tests, covering:
+Once local authentication works, open https://github.com/Hasarinda98/TaskFlow.
+Upload the extracted project contents to the existing repository's root, replacing files with matching names. Do not upload the ZIP itself. Commit to main; keep Settings → Pages set to main / (root). Wait for the Pages deployment to succeed, then open the live site and test sign-in.
 
-- CRUD operations
-- Task completion and productivity calculations
-- Search, filtering and sorting
-- Input validation
-- LocalStorage persistence
-- Storage error handling
-- UI event handling
-- Theme persistence
+Do not upload unconfigured config.js to your existing live site: login will be unavailable until the project URL and key are set. You do not need to delete the repository.
 
-Run the automated tests using Node.js:
+## Project structure
+
+```text
+index.html        Login page and workspace
+style.css         Responsive design and charts
+config.js         Supabase public project configuration
+auth.js           Authentication lifecycle
+model.js          Pure task CRUD and localStorage model
+script.js         Dashboard and graph rendering
+tests/            Automated model and UI tests
+README.md         Setup and deployment
+```
+
+## Testing
+
+Run the automated tests with Node.js:
 
 ```bash
 node --test tests/*.test.js
 ```
 
-## 💾 LocalStorage & Data Persistence
+Supabase sign-in/password recovery must be tested with your actual configured project; no project or credentials were supplied when this version was prepared.
 
-TaskFlow uses the browser's LocalStorage API to retain tasks after page refreshes and browser restarts.
+## Data and limitations
 
-Data is stored locally in the user's browser. It is not synchronized between devices. Clearing browser site data removes the saved tasks.
+Supabase provides **real authentication only**. Tasks stay in browser localStorage, with a separate key per authenticated user ID. They are not encrypted or synced across devices and should not contain sensitive information. This separation is a convenience, not a security boundary against someone with access to your browser or developer tools. Clearing site data removes local tasks; sign-out leaves saved tasks on the device. The old V1 task key is retained, and users can explicitly copy their own old tasks into their current account.
 
-## 🌍 Deployment
+This upgrade requires an external authentication service, unlike the original zero-server-dependency Task 02 submission. Keep V1 if your assessor requires that constraint. A future cloud database version would require database tables, row-level security and separate tests.
 
-- Hosting Platform: GitHub Pages
-- Deployment Branch: main
-- Application Type: Client-side web application
-- HTTPS Enabled
+Charts show current task counts and deadlines; they do not invent historical productivity.
 
-**Live Application:** https://hasarinda98.github.io/TaskFlow/
+## References
 
-## 📚 Reference
+- [MDN — Window.localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)
+- [Supabase — Password-based authentication](https://supabase.com/docs/guides/auth/passwords)
+- [Supabase — JavaScript client initialization](https://supabase.com/docs/reference/javascript/initializing)
 
-[MDN Web Docs — Window.localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)
-
-## 👨‍💻 Developer
-
-**W.M. Hasarinda Wasalamudali**
-
-Software Engineering Undergraduate | BCI Campus, Sri Lanka
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-0284C7?style=for-the-badge&logo=googlechrome&logoColor=white)](https://hasarinda98.github.io/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Hasarinda98)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/hasarinda-wasalamudali-030a6a428)
-
----
-
-© 2026 W.M. Hasarinda Wasalamudali. All rights reserved.
+© 2026 W.M. Hasarinda Wasalamudali
